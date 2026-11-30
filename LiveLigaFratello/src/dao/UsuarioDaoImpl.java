@@ -24,34 +24,34 @@ public class UsuarioDaoImpl implements UsuarioDao{
                 + "(username, password, correo_electronico, genero) "
                 + "VALUES (?, ?, ?, ?)";
 
-     // Generar salt
-     byte[] salt = Seguridad.generarSalt();
-
-     // Generar hash de la contraseña
-     String hash = Seguridad.generarHashPassword(
-         usuario.getPassword(),
-         salt,
-         ITERACIONES,
-         LONGITUD_HASH
-     );
-
-     // Preparar los datos para almacenarlos juntos
-     String saltBase64 = Base64.getEncoder().encodeToString(salt);
-
-     String passwordGuardada = ITERACIONES + ":"
-                             + saltBase64 + ":"
-                             + hash;
-
-     try (Connection conexion = Conexion.obtenerConexion();
-          PreparedStatement ps = conexion.prepareStatement(sql)) {
-
-         ps.setString(1, usuario.getNombreUsuario());
-         ps.setString(2, passwordGuardada);
-         ps.setString(3, usuario.getEmail());
-         ps.setString(4, usuario.getGenero());
-
-         return ps.executeUpdate() > 0;
-     }
+	    // Generar salt
+	    byte[] salt = Seguridad.generarSalt();
+	
+	    // Generar hash de la contraseña
+	    String hash = Seguridad.generarHashPassword(
+	    	usuario.getPassword(),
+	    	salt,
+	    	ITERACIONES,
+	    	LONGITUD_HASH
+	    );
+	
+	    // Preparar los datos para almacenarlos juntos
+	    String saltBase64 = Base64.getEncoder().encodeToString(salt);
+	
+	    String passwordGuardada = ITERACIONES + ":"
+	                             + saltBase64 + ":"
+	                             + hash;
+	
+	    try (Connection conexion = Conexion.obtenerConexion();
+	    		PreparedStatement ps = conexion.prepareStatement(sql)) {
+	
+	         		ps.setString(1, usuario.getNombreUsuario());
+			         ps.setString(2, passwordGuardada);
+			         ps.setString(3, usuario.getEmail());
+			         ps.setString(4, usuario.getGenero());
+	
+			         return ps.executeUpdate() > 0;
+     			}
 	}
 
 	@Override

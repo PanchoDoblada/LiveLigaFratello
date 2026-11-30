@@ -57,8 +57,7 @@ public class Jugador {
 
 	@Override
 	public String toString() {
-		return "Jugador [id: " + id_jugador + ", nombre: " + nombre +", dorsal: " + dorsal + ", posicion: " + posicion;
+	    return "Jugador [id: " + id_jugador + ", nombre: " + nombre + ", dorsal: " + dorsal + ", posicion: " + posicion + "]";
 	}
-	
 	
 }

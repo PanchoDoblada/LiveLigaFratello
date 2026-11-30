@@ -47,7 +47,7 @@ public class Equipo {
 	
 	@Override
 	public String toString() {
-		return "Equipo [id: " + id_equipo + ", nombre: " + nombre +", ciudad: " + ciudad + ", entrenador: " + entrenador;
+	    return nombre;
 	}
 	
 }
