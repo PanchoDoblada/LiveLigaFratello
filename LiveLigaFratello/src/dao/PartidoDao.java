@@ -22,4 +22,6 @@ public interface PartidoDao {
 
 	    void eliminarTodosLosPartidos() throws SQLException;
 	    
+	    void agregarTodosLosPartidos(List<Partido> partidos) throws SQLException;
+	    
 }

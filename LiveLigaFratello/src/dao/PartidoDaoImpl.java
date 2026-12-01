@@ -197,4 +197,55 @@ public class PartidoDaoImpl implements PartidoDao {
 
         return partido;
     }
+    
+
+	@Override
+	public void agregarTodosLosPartidos(List<Partido> partidos) throws SQLException {
+	
+	    if (partidos == null || partidos.isEmpty()) {
+	        throw new IllegalArgumentException("La lista de partidos está vacía.");
+	    }
+	
+	    String sql = "INSERT INTO partidos "
+	            + "(jornada, id_equipo_local, id_equipo_visitante, goles_local, goles_visitante) "
+	            + "VALUES (?, ?, ?, ?, ?)";
+	
+	    try (Connection con = Conexion.obtenerConexion()) {
+	
+	        con.setAutoCommit(false);
+	
+	        try (PreparedStatement ps = con.prepareStatement(sql)) {
+	
+	            for (Partido partido : partidos) {
+	
+	                ps.setInt(1, partido.getJornada());
+	                ps.setInt(2, partido.getId_equipo_local());
+	                ps.setInt(3, partido.getId_equipo_visitante());
+	
+	                if (partido.getGoles_equipo_local() == null) {
+	                    ps.setNull(4, java.sql.Types.INTEGER);
+	                } else {
+	                    ps.setInt(4, partido.getGoles_equipo_local());
+	                }
+	
+	                if (partido.getGoles_equipo_visitante() == null) {
+	                    ps.setNull(5, java.sql.Types.INTEGER);
+	                } else {
+	                    ps.setInt(5, partido.getGoles_equipo_visitante());
+	                }
+	
+	                ps.addBatch();
+	            }
+	
+	            ps.executeBatch();
+	            con.commit();
+	
+	        } catch (SQLException | RuntimeException e) {
+	
+	            con.rollback();
+	            throw e;
+	        }
+	    }
+	}
+
 }

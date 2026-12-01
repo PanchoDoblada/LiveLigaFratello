@@ -34,12 +34,12 @@ public class MenuPanel extends FondoPanel{
         
         panelBotones.setOpaque(false);
         
-        JButton btnHistoria = new JButton("Historia");
-        
-        btnHistoria.setSize(50, 70);
-        
-        btnHistoria.setIcon(Util.redimensionarIcono("/vista/recursos/historia.png", 50, 50));
+        JButton btnJornadas = new JButton("Jornadas");
 
+        btnJornadas.setSize(50, 70);
+
+        btnJornadas.setIcon(Util.redimensionarIcono("/vista/recursos/campo-de-futbol.png", 50, 50));
+        
         JButton btnJugadores = new JButton("Jugadores");
         
         btnJugadores.setSize(50, 70);
@@ -64,7 +64,7 @@ public class MenuPanel extends FondoPanel{
         
         btnClasificacion.setIcon(Util.redimensionarIcono("/vista/recursos/clasificacion.png", 50, 50));
         
-        panelBotones.add(btnHistoria);
+        panelBotones.add(btnJornadas);
 
         panelBotones.add(btnJugadores);
         
@@ -104,14 +104,14 @@ public class MenuPanel extends FondoPanel{
         
         cardlayout = (CardLayout) panelMenu.getLayout();
         
-        panelMenu.add(cardHistoria(frame), "Historia");
+        panelMenu.add(cardJornadas(frame), "Jornadas");
         panelMenu.add(cardJugadores(frame), "Jugadores");
         panelMenu.add(cardEquipos(frame), "Equipos");
         panelMenu.add(cardPartidos(frame), "Partidos");
         panelMenu.add(cardClasificacion(frame), "Clasificacion");
         
         
-        btnHistoria.addActionListener( e -> cardlayout.show(panelMenu, "Historia"));
+        btnJornadas.addActionListener( e -> cardlayout.show(panelMenu, "Jornadas"));
         btnJugadores.addActionListener(e -> cardlayout.show(panelMenu, "Jugadores"));
         btnEquipos.addActionListener( e -> cardlayout.show(panelMenu, "Equipos"));
         btnPartidos.addActionListener( e -> cardlayout.show(panelMenu, "Partidos"));
@@ -125,14 +125,15 @@ public class MenuPanel extends FondoPanel{
         
 	}
 	
-	private JPanel cardHistoria(MainFrame frame) {
-		JPanel panel = new JPanel();
-		
-		panel.setBackground(Color.white);
-		
-		panel.add(new HistoriaPanel(frame));
-		
-		return panel;
+	private JPanel cardJornadas(MainFrame frame) {
+
+	    JPanel panel = new JPanel();
+
+	    panel.setBackground(Color.white);
+
+	    panel.add(new JornadasPanel(frame));
+
+	    return panel;
 	}
 	
 	private JPanel cardJugadores(MainFrame frame) {
