@@ -24,6 +24,7 @@ import vista.recursos.Textos;
 public class MenuPanel extends FondoPanel{
 	
 	private CardLayout cardlayout;
+	private PartidosPanel partidosPanel;
 	
 	public MenuPanel(MainFrame frame) {
 		super("/imagenes/fondomenu.jpg", 100);
@@ -166,16 +167,16 @@ public class MenuPanel extends FondoPanel{
 	}
 	
 	private JPanel cardPartidos(MainFrame frame) {
-		
-		JPanel panel = new JPanel(new BorderLayout());
-		
-		panel.setBackground(Color.white);
-		
-		PartidosPanel partidos = new PartidosPanel(frame);
-		
-		panel.add(partidos, BorderLayout.CENTER);
-		
-		return panel;
+
+	    JPanel panel = new JPanel(new BorderLayout());
+
+	    panel.setBackground(Color.white);
+
+	    partidosPanel = new PartidosPanel(frame);
+
+	    panel.add(partidosPanel, BorderLayout.CENTER);
+
+	    return panel;
 	}
 	
 	private JPanel cardClasificacion(MainFrame frame) {
@@ -189,5 +190,9 @@ public class MenuPanel extends FondoPanel{
 	    panel.add(clasificacion, BorderLayout.CENTER);
 
 	    return panel;
+	}
+	
+	public void actualizarPartidos() {
+	    partidosPanel.cargarPartidos();
 	}
 }

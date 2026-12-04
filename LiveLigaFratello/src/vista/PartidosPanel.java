@@ -365,7 +365,7 @@ public class PartidosPanel extends FondoPanel{
 	    }
 	}
 	
-	private void cargarPartidos() {
+	public void cargarPartidos() {
 
 
 	    try {

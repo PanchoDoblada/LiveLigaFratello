@@ -11,6 +11,7 @@ public class MainFrame extends JFrame{
 	
 	private JPanel panel;
 	private Usuario usuarioActual;
+	private MenuPanel menuPanel;
 	
 	public MainFrame() {
 		
@@ -54,13 +55,20 @@ public class MainFrame extends JFrame{
 	}
 	
 	public void mostrarMenu() {
-		panel.removeAll();
-		
-		panel.add(new MenuPanel(this));
-		
-		panel.revalidate();
-		
-		panel.repaint();
+
+	    panel.removeAll();
+
+	    menuPanel = new MenuPanel(this);
+
+	    panel.add(menuPanel);
+
+	    panel.revalidate();
+
+	    panel.repaint();
+	}
+	
+	public MenuPanel getMenuPanel() {
+	    return menuPanel;
 	}
 	
 	public void setUsuarioActual(Usuario usuario) {

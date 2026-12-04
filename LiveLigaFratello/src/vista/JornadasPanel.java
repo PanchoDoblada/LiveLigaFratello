@@ -122,6 +122,8 @@ public class JornadasPanel extends JPanel {
             );
 
             cargarJornadas();
+            
+            frame.getMenuPanel().actualizarPartidos();
 
         } catch (IllegalStateException e) {
 
@@ -274,6 +276,8 @@ public class JornadasPanel extends JPanel {
             partidoDao.eliminarTodosLosPartidos();
 
             cargarJornadas();
+            
+            frame.getMenuPanel().actualizarPartidos();
 
             JOptionPane.showMessageDialog(
                     this,
