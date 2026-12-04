@@ -14,7 +14,7 @@ public class GeneradorCalendario {
 
         if (equipos == null || equipos.size() < 9) {
             throw new IllegalArgumentException(
-                    "Se necesitan al menos 9 equipos para comenzar la liga."
+                    "Se necesitan al menos 9 equipos para comenzar la liga"
             );
         }
 
@@ -75,7 +75,7 @@ public class GeneradorCalendario {
                 }
             }
 
-            // Rotamos los equipos para preparar la siguiente jornada
+            // Rotamos los equipos para preparar la siguientse jornada
 
             Integer ultimo = idsEquipos.remove(totalEquipos - 1);
             idsEquipos.add(1, ultimo);

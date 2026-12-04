@@ -10,7 +10,7 @@ import javax.crypto.spec.PBEKeySpec;
 
 public class Seguridad {
 
-    // Genera un salt aleatorio de 16 bytes (128 bits)
+    // Genera un salt aleatorio
     public static byte[] generarSalt() {
         SecureRandom random = new SecureRandom();
         byte[] salt = new byte[16];

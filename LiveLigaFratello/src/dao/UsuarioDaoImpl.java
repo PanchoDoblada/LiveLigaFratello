@@ -35,7 +35,7 @@ public class UsuarioDaoImpl implements UsuarioDao{
 	    	LONGITUD_HASH
 	    );
 	
-	    // Preparar los datos para almacenarlos juntos
+	    // Prepararr los datos para almacenarlos juntos
 	    String saltBase64 = Base64.getEncoder().encodeToString(salt);
 	
 	    String passwordGuardada = ITERACIONES + ":"
