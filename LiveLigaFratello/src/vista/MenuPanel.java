@@ -1,5 +1,6 @@
 package vista;
 
+import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
@@ -38,7 +39,7 @@ public class MenuPanel extends FondoPanel{
 
         btnJornadas.setSize(50, 70);
 
-        btnJornadas.setIcon(Util.redimensionarIcono("/vista/recursos/campo-de-futbol.png", 50, 50));
+        btnJornadas.setIcon(Util.redimensionarIcono("/vista/recursos/historia.png", 50, 50));
         
         JButton btnJugadores = new JButton("Jugadores");
         
@@ -127,57 +128,66 @@ public class MenuPanel extends FondoPanel{
 	
 	private JPanel cardJornadas(MainFrame frame) {
 
-	    JPanel panel = new JPanel();
+	    JPanel panel = new JPanel(new BorderLayout());
 
 	    panel.setBackground(Color.white);
 
-	    panel.add(new JornadasPanel(frame));
+	    JornadasPanel jornadas = new JornadasPanel(frame);
+
+	    panel.add(jornadas, BorderLayout.CENTER);
 
 	    return panel;
 	}
 	
 	private JPanel cardJugadores(MainFrame frame) {
-		
-		JPanel panel = new JPanel();
-		
-		panel.setBackground(Color.white);
-		
-		panel.add(new JugadoresPanel(frame));
-		
-		return panel;
-	}
-	
-	private JPanel cardEquipos(MainFrame frame) {
-		
-	    JPanel panel = new JPanel();
+
+	    JPanel panel = new JPanel(new BorderLayout());
 
 	    panel.setBackground(Color.white);
 
-	    panel.add(new EquiposPanel(frame));
+	    JugadoresPanel jugadores = new JugadoresPanel(frame);
+
+	    panel.add(jugadores, BorderLayout.CENTER);
 
 	    return panel;
-	    
+	}
+	
+	private JPanel cardEquipos(MainFrame frame) {
+
+	    JPanel panel = new JPanel(new BorderLayout());
+
+	    panel.setBackground(Color.white);
+
+	    EquiposPanel equipos = new EquiposPanel(frame);
+
+	    panel.add(equipos, BorderLayout.CENTER);
+
+	    return panel;
 	}
 	
 	private JPanel cardPartidos(MainFrame frame) {
 		
-		JPanel panel = new JPanel();
+		JPanel panel = new JPanel(new BorderLayout());
 		
 		panel.setBackground(Color.white);
 		
-		panel.add(new PartidosPanel(frame));
+		PartidosPanel partidos = new PartidosPanel(frame);
+		
+		panel.add(partidos, BorderLayout.CENTER);
 		
 		return panel;
 	}
 	
 	private JPanel cardClasificacion(MainFrame frame) {
-		JPanel panel = new JPanel();
-		
-		panel.setBackground(Color.white);
-		
-		panel.add(new ClasificacionPanel(frame));
-		
-		return panel;
-		
+
+	    JPanel panel = new JPanel(new BorderLayout());
+
+	    panel.setBackground(Color.white);
+
+	    ClasificacionPanel clasificacion = new ClasificacionPanel(frame);
+
+	    panel.add(clasificacion, BorderLayout.CENTER);
+
+	    return panel;
 	}
 }

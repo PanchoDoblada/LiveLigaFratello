@@ -34,6 +34,8 @@ public class JugadoresPanel extends FondoPanel{
 	private JugadorDaoImpl jugadorDao = new JugadorDaoImpl();
 	private JTable tablaJugadores;
 	private DefaultTableModel modeloTabla;
+	private int idJugadorSeleccionado = -1;
+	
 	public JugadoresPanel(MainFrame frame) {
 		
 		super("/imagenes/fondo_blanco.jpg", 100);	
@@ -69,7 +71,7 @@ public class JugadoresPanel extends FondoPanel{
 		gbcFormulario.weightx = 1;
 		gbcFormulario.fill = GridBagConstraints.HORIZONTAL;
 
-		JPanel panelFormulario = formularioJugadores();
+		JPanel panelFormulario = formularioJugadores(frame);
 
 		add(panelFormulario, gbcFormulario);
 
@@ -102,7 +104,7 @@ public class JugadoresPanel extends FondoPanel{
 		
 	}
 	
-	private JPanel formularioJugadores() {
+	private JPanel formularioJugadores(MainFrame frame) {
 
 		JPanel panel = new JPanel(new GridBagLayout());
 
@@ -208,6 +210,8 @@ public class JugadoresPanel extends FondoPanel{
 	    gbcFormulario.gridy = 2;
 
 	    JButton addJugador = new JButton("Añadir");
+	    
+	    addJugador.setEnabled(frame.esAdminActual());
 
 	    panel.add(addJugador, gbcFormulario);
 	    
@@ -220,8 +224,13 @@ public class JugadoresPanel extends FondoPanel{
 	    gbcFormulario.gridy = 2;
 
 	    JButton modificarJugadorBtn = new JButton("Modificar");
+	    
+	    modificarJugadorBtn.setEnabled(frame.esAdminActual());
+	    
+	    modificarJugadorBtn.addActionListener(e -> actualizarJugador());
 
 	    panel.add(modificarJugadorBtn, gbcFormulario);
+	    
 
 	    //JButton Listar
 
@@ -230,6 +239,8 @@ public class JugadoresPanel extends FondoPanel{
 	    gbcFormulario.gridy = 2;
 
 	    JButton listarJugadorBtn = new JButton("Listar");
+	    
+	    listarJugadorBtn.addActionListener(e -> cargarJugadores());
 
 	    panel.add(listarJugadorBtn, gbcFormulario);
 
@@ -240,6 +251,10 @@ public class JugadoresPanel extends FondoPanel{
 	    gbcFormulario.gridy = 2;
 
 	    JButton eliminarJugadorBtn = new JButton("Eliminar");
+	    
+	    eliminarJugadorBtn.setEnabled(frame.esAdminActual());
+	    
+	    eliminarJugadorBtn.addActionListener(e -> eliminarJugador());
 
 	    panel.add(eliminarJugadorBtn, gbcFormulario);
 
@@ -252,6 +267,8 @@ public class JugadoresPanel extends FondoPanel{
 	    gbcFormulario.weightx = 1;
 
 	    JButton limpiarJugadorBtn = new JButton("Limpiar");
+	    
+	    limpiarJugadorBtn.addActionListener(e -> limpiarFormulario());
 
 	    panel.add(limpiarJugadorBtn, gbcFormulario);
 
@@ -440,12 +457,11 @@ public class JugadoresPanel extends FondoPanel{
 
 	    } catch (SQLException e) {
 
-	        JOptionPane.showMessageDialog(this,
-	                "Error al añadir el jugador: " + e.getMessage(),
-	                "Error",
-	                JOptionPane.ERROR_MESSAGE);
-
-	        e.printStackTrace();
+	    	JOptionPane.showMessageDialog(this,
+	                "No se puede añadir el jugador porque ya existe otro "
+	                + "jugador en este equipo con ese dorsal.",
+	                "Dorsal duplicado",
+	                JOptionPane.WARNING_MESSAGE);
 	    }
 	}
 	
@@ -459,7 +475,7 @@ public class JugadoresPanel extends FondoPanel{
 
 	    // Obtener datos de la fila seleccionada
 
-	    int idJugador = (int) modeloTabla.getValueAt(fila, 0);
+	    idJugadorSeleccionado = (int) modeloTabla.getValueAt(fila, 0);
 
 	    String nombre = (String) modeloTabla.getValueAt(fila, 1);
 
@@ -488,6 +504,173 @@ public class JugadoresPanel extends FondoPanel{
 	            break;
 	        }
 	    }
+	}
+	
+
+	private void actualizarJugador() {
+	
+	    // Comprobar que hay un jugador seleccionado
+	
+	    if (idJugadorSeleccionado == -1) {
+	
+	        JOptionPane.showMessageDialog(
+	                this,
+	                "Selecciona un jugador de la tabla.",
+	                "Aviso",
+	                JOptionPane.WARNING_MESSAGE
+	        );
+	
+	        return;
+	    }
+	
+	    // Comprobar nombre
+	
+	    String nombre = nombreTxt.getText().trim();
+	
+	    if (nombre.isEmpty()) {
+	
+	        JOptionPane.showMessageDialog(
+	                this,
+	                "Introduce el nombre del jugador.",
+	                "Aviso",
+	                JOptionPane.WARNING_MESSAGE
+	        );
+	
+	        return;
+	    }
+	
+	    // Obtener equipo seleccionado
+	
+	    Equipo equipoSeleccionado =
+	            (Equipo) comboEquipos.getSelectedItem();
+	
+	    if (equipoSeleccionado == null) {
+	
+	        JOptionPane.showMessageDialog(
+	                this,
+	                "Selecciona un equipo.",
+	                "Aviso",
+	                JOptionPane.WARNING_MESSAGE
+	        );
+	
+	        return;
+	    }
+	
+	    try {
+	
+	        int dorsal = (int) comboDorsal.getSelectedItem();
+	
+	        Posicion posicion =
+	                (Posicion) comboPosicion.getSelectedItem();
+	
+	        int idEquipo = equipoSeleccionado.getId_equipo();
+	
+	        // Crear jugador con los datos modificados
+	
+	        modelo.Jugador jugador = new modelo.Jugador(
+	                nombre,
+	                dorsal,
+	                posicion,
+	                idEquipo
+	        );
+	
+	        jugador.setId_jugador(idJugadorSeleccionado);
+	
+	        // Actualizar en BBDD
+	
+	        jugadorDao.actualizarJugador(jugador);
+	
+	        JOptionPane.showMessageDialog(
+	                this,
+	                "Jugador actualizado correctamente.",
+	                "Éxito",
+	                JOptionPane.INFORMATION_MESSAGE
+	        );
+	
+	        // Actualizar tabla
+	
+	        cargarJugadores();
+	
+	        // Limpiar formulario
+	
+	        idJugadorSeleccionado = -1;
+	
+	        tablaJugadores.clearSelection();
+	
+	        nombreTxt.setText("");
+	
+	        comboDorsal.setSelectedIndex(0);
+	
+	        comboPosicion.setSelectedIndex(0);
+	
+	        comboEquipos.setSelectedIndex(0);
+	
+	    } catch (SQLException e) {
+	
+	        JOptionPane.showMessageDialog(
+	                this,
+	                "Error al actualizar el jugador: " + e.getMessage(),
+	                "Error",
+	                JOptionPane.ERROR_MESSAGE
+	        );
+	
+	        e.printStackTrace();
+	    }
+	}
+	
+	private void eliminarJugador() {
+
+	    int filaSeleccionada = tablaJugadores.getSelectedRow();
+
+	    if (filaSeleccionada == -1) {
+	        JOptionPane.showMessageDialog(this, "Selecciona un jugador de la tabla.");
+	        return;
+	    }
+
+	    int confirmacion = JOptionPane.showConfirmDialog(
+	            this,
+	            "¿Estás seguro de que quieres eliminar este jugador?",
+	            "Confirmar eliminación",
+	            JOptionPane.YES_NO_OPTION
+	    );
+
+	    if (confirmacion == JOptionPane.YES_OPTION) {
+
+	        try {
+
+	            int idJugador = (int) modeloTabla.getValueAt(filaSeleccionada, 0);
+
+	            jugadorDao.eliminarJugador(idJugador);
+
+	            JOptionPane.showMessageDialog(this, "Jugador eliminado correctamente.");
+
+	            cargarJugadores();
+
+	            limpiarFormulario();
+
+	        } catch (SQLException e) {
+
+	            JOptionPane.showMessageDialog(
+	                    this,
+	                    "Error al eliminar el jugador: " + e.getMessage()
+	            );
+
+	            e.printStackTrace();
+	        }
+	    }
+	}
+	
+	private void limpiarFormulario() {
+
+		comboPosicion.setSelectedIndex(0);
+
+		comboDorsal.setSelectedIndex(0);
+
+	    nombreTxt.setText("");
+
+	    comboEquipos.setSelectedIndex(0);
+
+	    tablaJugadores.clearSelection();
 	}
 	
 }

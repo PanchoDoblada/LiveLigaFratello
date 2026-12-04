@@ -22,9 +22,7 @@ public class ServicioLiga {
         // Comprobamos que no exista ya un calendario
 
         if (!partidoDao.obtenerTodosLosPartidos().isEmpty()) {
-            throw new IllegalStateException(
-                    "Ya existe una liga generada. Reiníciala antes de comenzar otra."
-            );
+            throw new IllegalStateException("Ya existe una liga generada. Reiníciala antes de comenzar otra.");
         }
 
         // Recuperamos todos los equipos
@@ -66,8 +64,7 @@ public class ServicioLiga {
 
         // Generamos el calendario
 
-        List<Partido> partidos =
-                GeneradorCalendario.generarCalendario(equipos);
+        List<Partido> partidos = GeneradorCalendario.generarCalendario(equipos);
 
         // Guardamos todos los partidos en MySQL
 
